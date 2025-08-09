@@ -1,0 +1,17 @@
+@model TaskManager.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Detalles de la tarea";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <h3>@Model.Title</h3>
+    <p>@Model.Description</p>
+    <p><strong>Completada:</strong> @(Model.IsDone ? "Sí" : "No")</p>
+    <p><strong>Creada el:</strong> @Model.CreatedAt.ToLocalTime().ToString("g")</p>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

@@ -1,0 +1,19 @@
+@model TaskManager.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Eliminar tarea";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>¿Seguro que quieres eliminar esta tarea?</h3>
+<div>
+    <h4>@Model.Title</h4>
+    <p>@Model.Description</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
